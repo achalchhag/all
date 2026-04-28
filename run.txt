@@ -1,0 +1,10 @@
+npx create-vite@latest myapp
+cd myapp
+npm install
+npm run dev
+
+express
+npm init -y
+npm install express
+create server.js
+node server.js

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Device Catalog</title>
+</head>
+<body>
+<h3>Device Catalog</h3>
+<div id="productList"></div>
+<script>
+let devices = [
+{
+"name":"Samsung Galaxy S24",
+"price":74999,
+"stock":12,
+"category":"Electronics"
+},
+{
+"name":"Dell Inspiron 15",
+"price":62999,
+"stock":8,
+"category":"Computers"
+},
+{
+"name":"boAt Xtend Smartwatch",
+"price":2999,
+"stock":20,
+"category":"Wearables"
+}
+];
+
+let jsonString = JSON.stringify(devices, null, 2);
+
+let output = "<h4>JSON Data</h4>";
+output += "<pre>" + jsonString + "</pre>";
+output += "<hr>";
+devices.forEach(device => {
+output += "<h4>" + device.name + "</h4>";
+output += "Price: Rs. " + device.price + "<br>";
+output += "Stock: " + device.stock + "<br>";
+output += "Category: " + device.category + "<hr>";
+});
+document.getElementById("productList").innerHTML = output;
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>School System</title>
+    <style>
+        :root {
+            --bg-main: #020617;
+            --bg-top: #0f172a;
+            --panel: rgba(15, 23, 42, 0.84);
+            --panel-border: rgba(148, 163, 184, 0.16);
+            --text-main: #e2e8f0;
+            --text-soft: #94a3b8;
+            --header-bg: rgba(30, 41, 59, 0.9);
+            --row-bg: rgba(15, 23, 42, 0.58);
+            --row-alt: rgba(30, 41, 59, 0.58);
+            --row-hover: rgba(37, 99, 235, 0.16);
+            --accent: #38bdf8;
+            --accent-strong: #2563eb;
+            --highlight-bg: rgba(8, 47, 73, 0.88);
+            --highlight-border: #0ea5e9;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 32px 20px;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(14, 165, 233, 0.2), transparent 26%),
+                radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.18), transparent 32%),
+                linear-gradient(145deg, var(--bg-main), var(--bg-top));
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 980px;
+            margin: 60px auto;
+            padding: 34px;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(18px);
+            text-align: center;
+        }
+
+        h2 {
+            margin: 0 0 24px;
+            color: var(--text-main);
+            letter-spacing: 0.04em;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.72);
+            margin-bottom: 28px;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        th, td {
+            padding: 16px 18px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        th {
+            background: var(--header-bg);
+            color: #f8fafc;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        tr:nth-child(even) {
+            background: var(--row-alt);
+        }
+
+        tr:hover {
+            background: var(--row-hover);
+        }
+
+        #awtDisplay {
+            display: inline-block;
+            padding: 16px 22px;
+            background: var(--highlight-bg);
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-left: 5px solid var(--highlight-border);
+            border-radius: 14px;
+            font-size: 18px;
+            color: var(--text-main);
+            box-shadow: 0 14px 32px rgba(2, 132, 199, 0.14);
+        }
+
+        td {
+            color: var(--text-soft);
+        }
+
+        td:first-child,
+        td:nth-child(2) {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 24px auto;
+                padding: 24px 18px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            th,
+            td {
+                padding: 14px 12px;
+                font-size: 14px;
+            }
+
+            #awtDisplay {
+                width: 100%;
+                box-sizing: border-box;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2>Student Details</h2>
+    
+    <table id="studentTable">
+
+        <tr><th>Roll No</th><th>Name</th><th>AWT</th><th>DAP</th></tr>
+    </table>
+
+    <div id="awtDisplay"></div>
+    </div>
+
+    <script>
+        
+        const students = [
+            { "roll": "A012", "name": "Achal", "subjects": { "AWT": 40, "DAP": 60 } },
+            { "roll": "A006", "name": "Harsh", "subjects": { "AWT":60, "DAP": 40 } },
+            { "roll": "A034", "name": "Harshal", "subjects": { "AWT": 50, "DAP": 50 } }
+        ];
+
+        const table = document.getElementById('studentTable');
+        students.forEach(s => {
+            table.innerHTML += `<tr>
+                <td>${s.roll}</td>
+                <td>${s.name}</td>
+                <td>${s.subjects.AWT}</td>
+                <td>${s.subjects.DAP}</td>
+            </tr>`;
+        });
+
+        const AWT = students[2].subjects.AWT;
+        document.getElementById('awtDisplay').innerHTML = `<strong>Extraction:</strong> Harshal scored ${AWT} in AWT .`;
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f3f6fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .login-box {
+            width: 320px;
+            padding: 24px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #1f3c88;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #1f3c88;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #162d66;
+        }
+
+        #msg {
+            margin-top: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>User Login</h2>
+        <input type="text" id="userInput" placeholder="Username"><br>
+        <input type="password" id="passInput" placeholder="Password"><br>
+        <button onclick="handleLogin()">Login</button>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+
+        const userDB = [
+            { "user": "admin", "pass": "1234" },
+            { "user": "achal", "pass": "achal1" }
+        ];
+
+        function validateLogin(username, password) {
+            
+            return userDB.find(u => u.user === username && u.pass === password);
+        }
+
+        function handleLogin() {
+            const u = document.getElementById('userInput').value;
+            const p = document.getElementById('passInput').value;
+            const message = document.getElementById('msg');
+
+            const validUser = validateLogin(u, p);
+
+            if (validUser) {
+                message.style.color = "green";
+                message.innerText = "Access Granted. Welcome " + validUser.user;
+            } else {
+                message.style.color = "red";
+                message.innerText = "Invalid Username or Password.";
+            }
+        }
+    </script>
+</body>
+</html>
